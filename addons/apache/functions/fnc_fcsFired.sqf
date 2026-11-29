@@ -46,7 +46,7 @@ private _platformVelocity = velocity _helicopter;
 private _speed = vectorMagnitude ((velocity _projectile) vectorDiff _platformVelocity);
 private _origin = getPosASL _projectile;
 private _friction = getNumber (configFile >> "CfgAmmo" >> _ammo >> "airFriction");
-([_origin, _aimPoint, [0, 0, 0], _speed, _platformVelocity, _friction] call FUNC(fcsSolve)) params ["_direction", "", "_reachable"];
+([_origin, _aimPoint, _speed, _platformVelocity, _friction] call FUNC(fcsSolve)) params ["_direction", "", "_reachable"];
 if (!_reachable) exitWith {};
 
 private _right = vectorNormalized (_direction vectorCrossProduct [0, 0, 1]);
