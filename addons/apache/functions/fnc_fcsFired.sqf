@@ -8,7 +8,7 @@
         While the bore stays within the tracking cone of the lased point, rounds aim at that fixed point, so turret slew lag in an orbit does not move the impact.
         Otherwise rounds aim along the bore at the held lased range, else the default range.
         The solution compensates for the aircraft's own velocity, gravity and air drag. Dispersion is applied after the solution.
-        Runs on every machine so remote machines draw the same trajectory.
+        Runs on the firing machine, where the projectile is local. The lased point is network-synced so a headless-client or remote owner resolves the same solution.
 
     Parameters:
         0: Helicopter <OBJECT>
