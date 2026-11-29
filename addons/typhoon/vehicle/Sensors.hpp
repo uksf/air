@@ -1,6 +1,3 @@
-// Typhoon FGR4 sensor fit. Ranges follow the F-35's game scale; coverage follows the real aircraft:
-// a wide forward radar (Captor-E), a forward IRST (PIRATE) and DASS passive warning, but no 360 degree
-// distributed aperture like the F-35.
 #define SENSOR_TRACKING \
     groundNoiseDistanceCoef = -1; \
     maxGroundNoiseDistance = -1; \
@@ -31,7 +28,7 @@ class SensorsManagerComponent {
             SENSOR_RANGE(32000,16000);
             typeRecognitionDistance = 16000;
             angleRangeHorizontal = 140;
-            angleRangeVertical = 60;
+            angleRangeVertical = 120;
             maxSpeedThreshold = 1000;
             allowsMarking = 1;
             animDirection = "";

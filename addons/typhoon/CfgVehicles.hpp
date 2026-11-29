@@ -27,7 +27,11 @@ class CfgVehicles {
             class Left;
             class Right;
         };
-#include "vehicle\Hud.hpp"
+        class MFD {
+            delete HUD;
+            class MFD_LH;
+            class MFD_RH;
+        };
         class pilotCamera;
     };
     class GVAR(base) : EAWS_EF2000 {

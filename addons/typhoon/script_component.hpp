@@ -7,6 +7,3 @@
 // #define CBA_DEBUG_SYNCHRONOUS
 
 #include "\u\uksf_air\addons\main\script_macros.hpp"
-
-// MFD user value that shows the HMD; the pilot looking along the nose hides it behind the HUD.
-#define HMD_USER_VALUE 40

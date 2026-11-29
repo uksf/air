@@ -4,8 +4,7 @@
         Tim Beswick
 
     Description:
-        One frame of the Typhoon client loop: plays the reheat kick when the reheat flame lights,
-        and sets HMD visibility when the player flies the plane.
+        One frame of the Typhoon client loop: plays the reheat kick when the reheat flame lights.
 
     Parameter(s):
         0: Plane <OBJECT>
@@ -26,7 +25,3 @@ if (_reheatOn && {!_reheatWasOn}) then {
     [_plane] call FUNC(reheatKick);
 };
 _state set [0, _reheatOn];
-
-if (ACE_player == driver _plane) then {
-    [_plane] call FUNC(hmdVisibility);
-};
