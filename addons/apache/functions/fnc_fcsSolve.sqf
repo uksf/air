@@ -17,7 +17,7 @@
         5: Ammo air friction <NUMBER>
 
     Return value:
-        Launch direction and time of flight <ARRAY>
+        Launch direction, time of flight, and whether the round reaches the aim point <ARRAY>
 
     Example:
         [_origin, _aimPoint, [0, 0, 0], 805, velocity _helicopter, -0.00036] call uksf_air_apache_fnc_fcsSolve
@@ -29,6 +29,7 @@ private _gravity = [0, 0, -9.8066 * _step];
 private _aim = _aimPoint;
 private _target = _aimPoint;
 private _timeOfFlight = 0;
+private _reachable = false;
 
 for "_i" from 1 to 4 do {
     private _toTarget = _target vectorDiff _origin;
@@ -39,17 +40,20 @@ for "_i" from 1 to 4 do {
     private _velocity = ((vectorNormalized (_aim vectorDiff _origin)) vectorMultiply _speed) vectorAdd _platformVelocity;
     private _time = 0;
     private _travel = 0;
-    while {_travel < _range && {_time < 12}} do {
+    _reachable = false;
+    while {!_reachable && {_time < 10}} do {
         _previous = _position;
         private _velocityPrev = _velocity;
         _velocity = _velocity vectorAdd ((_velocity vectorMultiply (_friction * (vectorMagnitude _velocity) * _step)) vectorAdd _gravity);
         _position = _position vectorAdd (((_velocityPrev vectorAdd _velocity) vectorMultiply 0.5) vectorMultiply _step);
         _time = _time + _step;
         _travel = (_position vectorDiff _origin) vectorDotProduct _axis;
+        if (_travel >= _range) then {_reachable = true};
     };
+    if (!_reachable) exitWith {};
     private _stepTravel = (_position vectorDiff _previous) vectorDotProduct _axis;
     if (_stepTravel > 0) then {
-        private _overshoot = ((_travel - _range) / _stepTravel) min 1;
+        private _overshoot = (((_travel - _range) / _stepTravel) max 0) min 1;
         _position = _position vectorDiff ((_position vectorDiff _previous) vectorMultiply _overshoot);
         _time = _time - _step * _overshoot;
     };
@@ -58,4 +62,4 @@ for "_i" from 1 to 4 do {
     _target = _aimPoint vectorAdd (_targetVelocity vectorMultiply _timeOfFlight);
 };
 
-[vectorNormalized (_aim vectorDiff _origin), _timeOfFlight]
+[vectorNormalized (_aim vectorDiff _origin), _timeOfFlight, _reachable]

@@ -37,5 +37,6 @@ if (_range > FCS_MAX_RANGE) exitWith {
 
 _helicopter setVariable [QGVAR(fcsPoint), _point, true];
 _helicopter setVariable [QGVAR(fcsRange), _range, true];
+_helicopter setVariable [QGVAR(fcsGunner), netId player, true];
 GVAR(fcsLaseState) = ["", time];
 true

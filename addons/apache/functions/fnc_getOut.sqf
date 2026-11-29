@@ -4,7 +4,7 @@
         Tim Beswick
 
     Description:
-        Handles crew getting out — stops damage PFH, clears cooldowns
+        Handles crew getting out — stops damage PFH, clears cooldowns, and clears the M230 fire-control lase when the gunner leaves
 
     Parameters:
         0: Helicopter <OBJECT>
@@ -28,3 +28,9 @@ if (_role isEqualTo "driver" && {GVAR(damageHandlerPFHID) isNotEqualTo -1}) then
 };
 
 GVAR(cooldowns) = createHashMap;
+
+if (_role isEqualTo "gunner") then {
+    _helicopter setVariable [QGVAR(fcsPoint), nil, true];
+    _helicopter setVariable [QGVAR(fcsRange), nil, true];
+    _helicopter setVariable [QGVAR(fcsGunner), nil, true];
+};

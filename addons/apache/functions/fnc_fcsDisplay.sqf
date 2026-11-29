@@ -32,11 +32,16 @@ if (isNull _display) then {
 };
 
 private _lased = _helicopter getVariable [QGVAR(fcsPoint), []];
-private _text = if (_lased isEqualTo []) then {
-    format ["<t color='#FFB000'>RNG %1 DEFAULT - LASE</t>", FCS_DEFAULT_RANGE]
+private _text = if (_lased isEqualTo [] || {netId player isNotEqualTo (_helicopter getVariable [QGVAR(fcsGunner), ""])}) then {
+    "<t color='#FFB000'>RNG --- LASE</t>"
 } else {
     private _sight = _helicopter modelToWorldVisualWorld (_helicopter selectionPosition "gunnerview");
-    format ["RNG %1", round (_sight vectorDistance _lased)]
+    private _toPoint = _lased vectorDiff _sight;
+    if (vectorMagnitude _toPoint <= FCS_MAX_RANGE && {(vectorNormalized _toPoint) vectorDotProduct (_helicopter weaponDirection QGVAR(m230)) > FCS_TRACK_COS}) then {
+        format ["RNG %1 TRACK", round vectorMagnitude _toPoint]
+    } else {
+        format ["RNG %1 MEM", round (_helicopter getVariable [QGVAR(fcsRange), 0])]
+    };
 };
 
 (missionNamespace getVariable [QGVAR(fcsLaseState), ["", -1]]) params ["_warning", "_warningTime"];

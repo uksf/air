@@ -9,7 +9,6 @@
 
 #include "\u\uksf_air\addons\main\script_macros.hpp"
 
-#define FCS_DEFAULT_RANGE 1000
 #define FCS_MAX_RANGE 4000
 #define FCS_LASER_RANGE 5000
 #define FCS_DISPERSION 0.00135
