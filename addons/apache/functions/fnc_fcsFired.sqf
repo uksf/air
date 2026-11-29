@@ -5,8 +5,9 @@
 
     Description:
         Gives each M230 round the fire-control solution for the point under the sight.
-        Range comes from the last lase, measured from the sight to the lased point, else the default range.
-        Lead comes from the bore track rate with own motion removed. Dispersion is applied after the solution.
+        While the bore stays within the tracking cone of the lased point, rounds aim at that fixed point, so turret slew lag in an orbit does not move the impact.
+        Otherwise rounds aim along the bore at the held lased range, else the default range.
+        The solution compensates for the aircraft's own velocity, gravity and air drag. Dispersion is applied after the solution.
         Runs on every machine so remote machines draw the same trajectory.
 
     Parameters:
@@ -32,22 +33,17 @@ private _platformVelocity = velocity _helicopter;
 private _speed = vectorMagnitude ((velocity _projectile) vectorDiff _platformVelocity);
 private _origin = getPosASL _projectile;
 private _bore = _helicopter weaponDirection _weapon;
-private _rate = [_helicopter] call FUNC(fcsTrackRate);
 
 private _sight = _helicopter modelToWorldVisualWorld (_helicopter selectionPosition "gunnerview");
 private _range = _helicopter getVariable [QGVAR(fcsRange), FCS_DEFAULT_RANGE];
 private _aimPoint = _sight vectorAdd (_bore vectorMultiply _range);
-
-private _targetVelocity = ((_rate vectorMultiply _range) vectorAdd _platformVelocity) vectorDiff (_bore vectorMultiply (_platformVelocity vectorDotProduct _bore));
-private _targetSpeed = vectorMagnitude _targetVelocity;
-_targetVelocity = switch (true) do {
-    case (_targetSpeed < FCS_LEAD_DEADBAND): {[0, 0, 0]};
-    case (_targetSpeed > FCS_MAX_LEAD_SPEED): {_targetVelocity vectorMultiply (FCS_MAX_LEAD_SPEED / _targetSpeed)};
-    default {_targetVelocity};
+private _lased = _helicopter getVariable [QGVAR(fcsPoint), []];
+if (_lased isNotEqualTo [] && {(vectorNormalized (_lased vectorDiff _sight)) vectorDotProduct _bore > FCS_TRACK_COS}) then {
+    _aimPoint = _lased;
 };
 
 private _friction = getNumber (configFile >> "CfgAmmo" >> _ammo >> "airFriction");
-([_origin, _aimPoint, _targetVelocity, _speed, _platformVelocity, _friction] call FUNC(fcsSolve)) params ["_direction"];
+([_origin, _aimPoint, [0, 0, 0], _speed, _platformVelocity, _friction] call FUNC(fcsSolve)) params ["_direction"];
 
 private _right = vectorNormalized (_direction vectorCrossProduct [0, 0, 1]);
 private _up = _right vectorCrossProduct _direction;

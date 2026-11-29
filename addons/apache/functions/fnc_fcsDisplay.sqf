@@ -4,8 +4,7 @@
         Tim Beswick
 
     Description:
-        Shows the M230 fire-control range and warnings in the gunner sight, and keeps the bore track rate sampled
-        so the first round of a burst has lead. Runs as a per-frame handler on clients.
+        Shows the M230 fire-control range and warnings in the gunner sight. Runs as a per-frame handler on clients.
 
     Parameters:
         None
@@ -26,8 +25,6 @@ private _display = uiNamespace getVariable [QGVAR(fcsDisplay), displayNull];
 if (!_active) exitWith {
     if (!isNull _display) then {QGVAR(fcs) cutText ["", "PLAIN"]};
 };
-
-[_helicopter] call FUNC(fcsTrackRate);
 
 if (isNull _display) then {
     QGVAR(fcs) cutRsc [QGVAR(fcs), "PLAIN", 0, false];

@@ -8,4 +8,3 @@ PREP(fcsDisplay);
 PREP(fcsFired);
 PREP(fcsLase);
 PREP(fcsSolve);
-PREP(fcsTrackRate);
