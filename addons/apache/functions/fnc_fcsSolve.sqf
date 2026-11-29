@@ -6,6 +6,7 @@
     Description:
         Finds the launch direction that puts a round on a fixed aim point.
         Simulates the round with gravity, air friction and the launch platform velocity using midpoint integration, then corrects the launch direction by the miss until it converges.
+        An aim point closer than 10 m to the launch position is unreachable.
 
     Parameters:
         0: Launch position ASL <ARRAY>
@@ -29,6 +30,7 @@ private _frictionStep = _friction * _step;
 private _toTarget = _aimPoint vectorDiff _origin;
 private _range = vectorMagnitude _toTarget;
 private _axis = vectorNormalized _toTarget;
+if (_range < 10) exitWith {[_axis, 0, false]};
 private _aim = _aimPoint;
 private _timeOfFlight = 0;
 private _reachable = false;
