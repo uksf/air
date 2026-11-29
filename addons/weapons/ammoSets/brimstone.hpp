@@ -11,7 +11,7 @@ class rksla3_ammo_brimstone_3 : rksla3_ammo_brimstone_2 {
     submunitionAmmo = QGVAR(penetrator_brimstone);
     timeToLive = 50;
     maneuvrability = 0;
-    SoundSetExplosion[] = { "JPEX_Missile_EXPLOSION_SoundSet", "JPEX_Missile_REFLECTOR_SoundSet", "JPEX_Big_Debris_SoundSet" };
+    SoundSetExplosion[] = { "jsrs_2025_EXP_RAW_MISSILE_EXPLOSION_soundset", "jsrs_2025_EXP_RAW_TAIL_LARGE_ROCKET_soundset", "jsrs_2025_EXP_RAW_DEBRIS_MEDIUM_soundset" };
     ace_rearm_dummy = QGVAR(ammo_missile_brimstone3);
     effectsMissileInit = "PylonBackEffects";
 

@@ -12,7 +12,7 @@ class rksla3_ammo_spear3 : M_Scalpel_AT {
     initTime = 1;
     thrustTime = 90; // turbojet sustainer - maintains thrust throughout flight
     maneuvrability = 0;
-    SoundSetExplosion[] = { "JPEX_Missile_EXPLOSION_SoundSet", "JPEX_Missile_REFLECTOR_SoundSet", "JPEX_Big_Debris_SoundSet" };
+    SoundSetExplosion[] = { "jsrs_2025_EXP_RAW_MISSILE_EXPLOSION_soundset", "jsrs_2025_EXP_RAW_TAIL_LARGE_ROCKET_soundset", "jsrs_2025_EXP_RAW_DEBRIS_MEDIUM_soundset" };
     ace_rearm_dummy = QGVAR(ammo_missile_spear3);
     effectsMissileInit = "PylonBackEffects";
 

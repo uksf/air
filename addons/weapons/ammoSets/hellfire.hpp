@@ -6,7 +6,7 @@ class GVAR(penetrator_hellfire) : ammo_Penetrator_Base {
 class ACE_Hellfire_AGM114K : M_Scalpel_AT {
     hit = 450;
     submunitionAmmo = QGVAR(penetrator_hellfire);
-    SoundSetExplosion[] = { "JPEX_Missile_EXPLOSION_SoundSet", "JPEX_Missile_REFLECTOR_SoundSet", "JPEX_Big_Debris_SoundSet" };
+    SoundSetExplosion[] = { "jsrs_2025_EXP_RAW_MISSILE_EXPLOSION_soundset", "jsrs_2025_EXP_RAW_TAIL_LARGE_ROCKET_soundset", "jsrs_2025_EXP_RAW_DEBRIS_MEDIUM_soundset" };
     model = "\rksla3\rksla3-cvwp\agm\rksl_agm114k_fired.p3d";
     proxyShape = "\rksla3\rksla3-cvwp\agm\rksl_agm114k_proxy.p3d";
     ace_rearm_dummy = QGVAR(ACE_Hellfire_AGM114);

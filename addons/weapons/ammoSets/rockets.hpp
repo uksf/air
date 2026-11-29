@@ -1,6 +1,8 @@
 class UK3CB_BAF_M_CRV7_Base_PG : UK3CB_BAF_M_CRV7_Base {
     // Kit fins: unguided CRV sideAirFriction is 0.005; pin PG drag so merge order cannot drop it.
     sideAirFriction = 0.16;
+    maxSpeed = 650;
+    thrust = 700;
     class ace_missileguidance : ace_missileguidance_type_Dagr {
         enabled = 1;
         pitchRate = 34;

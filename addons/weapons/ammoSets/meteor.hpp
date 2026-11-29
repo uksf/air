@@ -18,7 +18,7 @@ class rksla3_ammo_meteor : ammo_Missile_LongRangeAABase {
     sideAirFriction = 0.18;
     ace_rearm_dummy = QGVAR(ammo_missile_meteor);
     A2A_FRAG(4500,9500,bvr);      // ~4.5kg HE (PBX) / ~9.5kg pre-formed fragments
-    SoundSetExplosion[] = { "JPEX_Missile_EXPLOSION_SoundSet", "JPEX_Missile_REFLECTOR_SoundSet" };
+    SoundSetExplosion[] = { "jsrs_2025_EXP_RAW_MISSILE_EXPLOSION_soundset", "jsrs_2025_EXP_RAW_TAIL_LARGE_ROCKET_soundset", "jsrs_2025_EXP_RAW_DEBRIS_MEDIUM_soundset" };
 
     flightProfiles[] = { "Direct", "TopDown" };
     class Direct {};
