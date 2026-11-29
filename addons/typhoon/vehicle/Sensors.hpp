@@ -27,7 +27,7 @@ class SensorsManagerComponent {
             componentType = "ActiveRadarSensorComponent";
             SENSOR_RANGE(32000,16000);
             typeRecognitionDistance = 16000;
-            angleRangeHorizontal = 140;
+            angleRangeHorizontal = 200;
             angleRangeVertical = 120;
             maxSpeedThreshold = 1000;
             allowsMarking = 1;
