@@ -6,7 +6,9 @@ class CfgPatches {
         units[] = {
             QGVAR(aac)
         };
-        weapons[] = {};
+        weapons[] = {
+            QGVAR(m230)
+        };
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "uksf_air_weapons"
@@ -20,6 +22,8 @@ class CfgPatches {
 
 #include "CfgEventHandlers.hpp"
 #include "CfgMoves.hpp"
+#include "CfgRscTitles.hpp"
 #include "CfgSounds.hpp"
 #include "CfgSoundSets.hpp"
 #include "CfgVehicles.hpp"
+#include "CfgWeapons.hpp"

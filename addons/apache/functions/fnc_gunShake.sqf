@@ -14,11 +14,11 @@
         Nothing
 
     Example:
-        [_helicopter, "CUP_Vacannon_M230_veh"] call uksf_air_apache_fnc_gunShake
+        [_helicopter, "uksf_air_apache_m230"] call uksf_air_apache_fnc_gunShake
 */
 params ["_helicopter", "_weapon"];
 
-if (_weapon isNotEqualTo "CUP_Vacannon_M230_veh") exitWith {};
+if (_weapon isNotEqualTo QGVAR(m230)) exitWith {};
 if (objectParent player isNotEqualTo _helicopter) exitWith {};
 
 addCamShake [[1.5, 0.15] select (cameraView == "GUNNER"), 0.3, 25];

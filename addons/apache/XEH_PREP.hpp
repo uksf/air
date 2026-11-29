@@ -4,3 +4,8 @@ PREP(getOut);
 PREP(audio);
 PREP(warning);
 PREP(gunShake);
+PREP(fcsDisplay);
+PREP(fcsFired);
+PREP(fcsLase);
+PREP(fcsSolve);
+PREP(fcsTrackRate);
