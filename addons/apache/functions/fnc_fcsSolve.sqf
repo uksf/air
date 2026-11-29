@@ -24,7 +24,7 @@
 */
 params ["_origin", "_aimPoint", "_targetVelocity", "_speed", "_platformVelocity", "_friction"];
 
-private _step = 0.04;
+private _step = 0.01;
 private _gravity = [0, 0, -9.8066 * _step];
 private _aim = _aimPoint;
 private _target = _aimPoint;
@@ -41,8 +41,9 @@ for "_i" from 1 to 4 do {
     private _travel = 0;
     while {_travel < _range && {_time < 12}} do {
         _previous = _position;
+        private _velocityPrev = _velocity;
         _velocity = _velocity vectorAdd ((_velocity vectorMultiply (_friction * (vectorMagnitude _velocity) * _step)) vectorAdd _gravity);
-        _position = _position vectorAdd (_velocity vectorMultiply _step);
+        _position = _position vectorAdd (((_velocityPrev vectorAdd _velocity) vectorMultiply 0.5) vectorMultiply _step);
         _time = _time + _step;
         _travel = (_position vectorDiff _origin) vectorDotProduct _axis;
     };

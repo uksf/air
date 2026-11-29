@@ -35,8 +35,7 @@ private _bore = _helicopter weaponDirection _weapon;
 private _rate = [_helicopter] call FUNC(fcsTrackRate);
 
 private _sight = _helicopter modelToWorldVisualWorld (_helicopter selectionPosition "gunnerview");
-private _lased = _helicopter getVariable [QGVAR(fcsPoint), []];
-private _range = [FCS_DEFAULT_RANGE, _sight vectorDistance _lased] select (_lased isNotEqualTo []);
+private _range = _helicopter getVariable [QGVAR(fcsRange), FCS_DEFAULT_RANGE];
 private _aimPoint = _sight vectorAdd (_bore vectorMultiply _range);
 
 private _targetVelocity = ((_rate vectorMultiply _range) vectorAdd _platformVelocity) vectorDiff (_bore vectorMultiply (_platformVelocity vectorDotProduct _bore));

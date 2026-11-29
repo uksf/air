@@ -19,8 +19,9 @@
 private _helicopter = objectParent player;
 if !(_helicopter isKindOf QGVAR(base) && {gunner _helicopter isEqualTo player} && {cameraView isEqualTo "GUNNER"}) exitWith {false};
 
-private _start = AGLToASL (positionCameraToWorld [0, 0, 0]);
-private _end = AGLToASL (positionCameraToWorld [0, 0, FCS_LASER_RANGE]);
+private _start = _helicopter modelToWorldVisualWorld (_helicopter selectionPosition "gunnerview");
+private _bore = _helicopter weaponDirection QGVAR(m230);
+private _end = _start vectorAdd (_bore vectorMultiply FCS_LASER_RANGE);
 private _hits = lineIntersectsSurfaces [_start, _end, _helicopter, objNull, true, 1, "VIEW", "GEOM"];
 if (_hits isEqualTo []) exitWith {
     GVAR(fcsLaseState) = ["NO RETURN", time];
@@ -35,5 +36,6 @@ if (_range > FCS_MAX_RANGE) exitWith {
 };
 
 _helicopter setVariable [QGVAR(fcsPoint), _point, true];
+_helicopter setVariable [QGVAR(fcsRange), _range, true];
 GVAR(fcsLaseState) = ["", time];
 true
