@@ -19,7 +19,7 @@ class CfgSoundShaders {
             { QPATHTOF(sounds\m230\cockpit_7.ogg), 1 },
             { QPATHTOF(sounds\m230\cockpit_8.ogg), 1 }
         };
-        volume = "2*(1 - campos)";
+        volume = "1.7*(1 - campos)";
     };
     class GVAR(m230_close_soundshader) : jsrs_2025_autocannon_small_close_shot_soundshader {
         samples[] = {
@@ -72,7 +72,7 @@ class CfgSoundShaders {
             { QPATHTOF(sounds\m230\far_7.ogg), 1 },
             { QPATHTOF(sounds\m230\far_8.ogg), 1 }
         };
-        volume = 4.5;
+        volume = 1.6;
     };
     class jsrs_2025_sc_20mm_close_soundshader;
     class GVAR(m230_crack_close_soundshader) : jsrs_2025_sc_20mm_close_soundshader {
