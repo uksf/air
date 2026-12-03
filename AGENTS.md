@@ -1,4 +1,4 @@
-# CLAUDE.md — UKSF Air
+# AGENTS.md — UKSF Air
 
 UKSF custom aircraft addon set. Standalone repo (`uksf/air`), part of the UKSF modpack stack — same CBA/HEMTT conventions as `D:/arma/modpack`. Prefix `uksf_air`, mainprefix `u` → `\u\uksf_air\addons\<component>\`. **UKSF-owned** (no upstream).
 
@@ -23,7 +23,7 @@ addons/
 ```
 `tools/odol/` edits binarized third-party models (proxies, memory points, animation sources); see its README and `recipes/`.
 
-CBA macro conventions (`GVAR`/`QGVAR`/`FUNC`/`EGVAR`, `ADDON=false/…/true`, `PREP`) are identical to modpack — see modpack `CLAUDE.md`.
+CBA macro conventions (`GVAR`/`QGVAR`/`FUNC`/`EGVAR`, `ADDON=false/…/true`, `PREP`) are identical to modpack — see modpack `AGENTS.md`.
 
 ## Gotchas
 
