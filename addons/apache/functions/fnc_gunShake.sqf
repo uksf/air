@@ -4,7 +4,7 @@
         Tim Beswick
 
     Description:
-        Shakes the camera for crew inside the Apache while the M230 fires, at a tenth of the strength in the gunner optics where zoom magnifies it
+        Shakes the camera for crew inside the Apache while the M230 fires, at a hundredth of the strength in the gunner optics where zoom magnifies it
 
     Parameters:
         0: Helicopter <OBJECT>
@@ -21,4 +21,4 @@ params ["_helicopter", "_weapon"];
 if (_weapon isNotEqualTo QGVAR(m230)) exitWith {};
 if (objectParent player isNotEqualTo _helicopter) exitWith {};
 
-addCamShake [[1.5, 0.15] select (cameraView == "GUNNER"), 0.3, 25];
+addCamShake [[1.5, 0.015] select (cameraView == "GUNNER"), 0.3, 25];
