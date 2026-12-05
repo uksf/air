@@ -8,7 +8,7 @@
         The lase sets range only. Rounds aim where the gunner's camera points, at the held lased range.
         When the gunner is not the local player in the gunner sight, rounds aim along the bore instead.
         Rounds are left unchanged when there is no lase, the lase belongs to another gunner, or the solution cannot reach the aim point.
-        The solution compensates for the aircraft's own velocity, gravity and air drag. Dispersion is applied after the solution.
+        The solution compensates for the aircraft's own velocity, gravity and air drag. It also compensates for wind when ACE wind deflection moves vehicle rounds on this machine. Dispersion is applied after the solution.
         Runs on the firing machine, where the projectile is local. The lased range is network-synced so a remote owner resolves the same range.
 
     Parameters:
@@ -45,7 +45,11 @@ private _platformVelocity = velocity _helicopter;
 private _speed = vectorMagnitude ((velocity _projectile) vectorDiff _platformVelocity);
 private _origin = getPosASL _projectile;
 private _friction = getNumber (configFile >> "CfgAmmo" >> _ammo >> "airFriction");
-([_origin, _aimPoint, _speed, _platformVelocity, _friction] call FUNC(fcsSolve)) params ["_direction", "", "_reachable"];
+private _windDeflection = hasInterface
+    && {missionNamespace getVariable ["ace_winddeflection_enabled", false]}
+    && {missionNamespace getVariable ["ace_winddeflection_vehicleEnabled", false]};
+private _wind = [[0, 0, 0], wind] select _windDeflection;
+([_origin, _aimPoint, _speed, _platformVelocity, _friction, _wind] call FUNC(fcsSolve)) params ["_direction", "", "_reachable"];
 if (!_reachable) exitWith {};
 
 private _right = vectorNormalized (_direction vectorCrossProduct [0, 0, 1]);

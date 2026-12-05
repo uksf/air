@@ -5,7 +5,7 @@
 
     Description:
         Finds the launch direction that puts a round on a fixed aim point.
-        Simulates the round with gravity, air friction and the launch platform velocity using midpoint integration, then corrects the launch direction by the miss until it converges.
+        Simulates the round with gravity, air friction against the air moved by the wind, and the launch platform velocity using midpoint integration, then corrects the launch direction by the miss until it converges.
         An aim point closer than 10 m to the launch position is unreachable.
 
     Parameters:
@@ -14,14 +14,15 @@
         2: Muzzle speed relative to the platform <NUMBER>
         3: Platform velocity <ARRAY>
         4: Ammo air friction <NUMBER>
+        5: Wind velocity <ARRAY> (default: [0, 0, 0])
 
     Return value:
         Launch direction, time of flight, and whether the round reaches the aim point <ARRAY>
 
     Example:
-        [_origin, _aimPoint, 805, velocity _helicopter, -0.00036] call uksf_air_apache_fnc_fcsSolve
+        [_origin, _aimPoint, 805, velocity _helicopter, -0.00036, wind] call uksf_air_apache_fnc_fcsSolve
 */
-params ["_origin", "_aimPoint", "_speed", "_platformVelocity", "_friction"];
+params ["_origin", "_aimPoint", "_speed", "_platformVelocity", "_friction", ["_wind", [0, 0, 0]]];
 
 private _step = 0.08;
 private _gravity = [0, 0, -9.8066 * _step];
@@ -44,8 +45,10 @@ for "_i" from 1 to 4 do {
     _reachable = false;
     while {_time < 10} do {
         _previous = _position;
-        private _mid = (_velocity vectorMultiply (1 + 0.5 * _frictionStep * vectorMagnitude _velocity)) vectorAdd _halfGravity;
-        private _next = (_velocity vectorAdd (_mid vectorMultiply (_frictionStep * vectorMagnitude _mid))) vectorAdd _gravity;
+        private _air = _velocity vectorDiff _wind;
+        private _mid = (_velocity vectorAdd (_air vectorMultiply (0.5 * _frictionStep * vectorMagnitude _air))) vectorAdd _halfGravity;
+        private _midAir = _mid vectorDiff _wind;
+        private _next = (_velocity vectorAdd (_midAir vectorMultiply (_frictionStep * vectorMagnitude _midAir))) vectorAdd _gravity;
         private _delta = (_velocity vectorAdd _next) vectorMultiply (0.5 * _step);
         _velocity = _next;
         _position = _position vectorAdd _delta;
