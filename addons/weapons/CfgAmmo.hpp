@@ -35,6 +35,9 @@ class CfgAmmo {
         ACE_caliber = 70;
         ACE_hearing_caliber = 15;
     };
+    class rksla3_ammo_crv7_M151 : M_AT {
+        ACE_hearing_caliber = 15;
+    };
     class ammo_Missile_ShortRangeAABase : MissileBase {
         hit = 400; // 130
     };
