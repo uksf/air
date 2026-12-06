@@ -5,11 +5,11 @@
 
     Description:
         Gives each M230 round the fire-control solution when the current gunner holds a lase.
-        While the bore stays within the tracking cone of the lased point and the point is within gun range, rounds aim at that fixed point, so turret slew lag in an orbit does not move the impact.
-        Otherwise rounds aim along the bore at the held lased range.
+        The lase sets range only. Rounds aim where the gunner's camera points, at the held lased range.
+        When the gunner is not the local player in the gunner sight, rounds aim along the bore instead.
         Rounds are left unchanged when there is no lase, the lase belongs to another gunner, or the solution cannot reach the aim point.
         The solution compensates for the aircraft's own velocity, gravity and air drag. Dispersion is applied after the solution.
-        Runs on the firing machine, where the projectile is local. The lased point is network-synced so a headless-client or remote owner resolves the same solution.
+        Runs on the firing machine, where the projectile is local. The lased range is network-synced so a remote owner resolves the same range.
 
     Parameters:
         0: Helicopter <OBJECT>
@@ -31,15 +31,14 @@ params ["_helicopter", "_weapon", "", "", "_ammo", "", "_projectile"];
 if (_weapon isNotEqualTo QGVAR(m230) || {isNull _projectile}) exitWith {};
 
 private _gunner = gunner _helicopter;
-private _lased = _helicopter getVariable [QGVAR(fcsPoint), []];
-if (_lased isEqualTo [] || {isNull _gunner} || {netId _gunner isNotEqualTo (_helicopter getVariable [QGVAR(fcsGunner), ""])}) exitWith {};
+private _range = _helicopter getVariable [QGVAR(fcsRange), 0];
+if (_range <= 0 || {isNull _gunner} || {netId _gunner isNotEqualTo (_helicopter getVariable [QGVAR(fcsGunner), ""])}) exitWith {};
 
-private _sight = _helicopter modelToWorldVisualWorld (_helicopter selectionPosition "gunnerview");
-private _bore = _helicopter weaponDirection _weapon;
-private _toPoint = _lased vectorDiff _sight;
-private _aimPoint = _sight vectorAdd (_bore vectorMultiply (_helicopter getVariable [QGVAR(fcsRange), 0]));
-if (vectorMagnitude _toPoint <= FCS_MAX_RANGE && {(vectorNormalized _toPoint) vectorDotProduct _bore > FCS_TRACK_COS}) then {
-    _aimPoint = _lased;
+private _aimPoint = if (_gunner isEqualTo player && {cameraView isEqualTo "GUNNER"}) then {
+    private _eye = AGLToASL positionCameraToWorld [0, 0, 0];
+    _eye vectorAdd ((vectorNormalized ((AGLToASL positionCameraToWorld [0, 0, 1]) vectorDiff _eye)) vectorMultiply _range)
+} else {
+    (_helicopter modelToWorldVisualWorld (_helicopter selectionPosition "gunnerview")) vectorAdd ((_helicopter weaponDirection _weapon) vectorMultiply _range)
 };
 
 private _platformVelocity = velocity _helicopter;

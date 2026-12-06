@@ -30,7 +30,6 @@ if (_role isEqualTo "driver" && {GVAR(damageHandlerPFHID) isNotEqualTo -1}) then
 GVAR(cooldowns) = createHashMap;
 
 if (_role isEqualTo "gunner") then {
-    _helicopter setVariable [QGVAR(fcsPoint), nil, true];
     _helicopter setVariable [QGVAR(fcsRange), nil, true];
     _helicopter setVariable [QGVAR(fcsGunner), nil, true];
 };

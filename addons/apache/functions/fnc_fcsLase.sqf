@@ -4,7 +4,7 @@
         Tim Beswick
 
     Description:
-        Fires the TADS rangefinder along the gunner sight and holds the lased point for the M230 fire control.
+        Fires the TADS rangefinder along the gunner sight and holds the lased range for the M230 fire control.
         A return beyond the gun limit, or no return, keeps the previous range and shows a warning.
 
     Parameters:
@@ -19,9 +19,8 @@
 private _helicopter = objectParent player;
 if !(_helicopter isKindOf QGVAR(base) && {gunner _helicopter isEqualTo player} && {cameraView isEqualTo "GUNNER"}) exitWith {false};
 
-private _start = _helicopter modelToWorldVisualWorld (_helicopter selectionPosition "gunnerview");
-private _bore = _helicopter weaponDirection QGVAR(m230);
-private _end = _start vectorAdd (_bore vectorMultiply FCS_LASER_RANGE);
+private _start = AGLToASL positionCameraToWorld [0, 0, 0];
+private _end = _start vectorAdd ((vectorNormalized ((AGLToASL positionCameraToWorld [0, 0, 1]) vectorDiff _start)) vectorMultiply FCS_LASER_RANGE);
 private _hits = lineIntersectsSurfaces [_start, _end, _helicopter, objNull, true, 1, "VIEW", "GEOM"];
 if (_hits isEqualTo []) exitWith {
     GVAR(fcsLaseState) = ["NO RETURN", time];
@@ -35,7 +34,6 @@ if (_range > FCS_MAX_RANGE) exitWith {
     true
 };
 
-_helicopter setVariable [QGVAR(fcsPoint), _point, true];
 _helicopter setVariable [QGVAR(fcsRange), _range, true];
 _helicopter setVariable [QGVAR(fcsGunner), netId player, true];
 GVAR(fcsLaseState) = ["", time];
