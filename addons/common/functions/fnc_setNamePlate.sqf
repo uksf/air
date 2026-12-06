@@ -6,6 +6,7 @@
     Description:
         Sets the painted pilot-name panel texture for the aircraft's driver.
         Pilots without a panel texture get the blank panel (index 0).
+        An empty driver seat keeps the current panel, so the name stays until a different pilot gets in.
         Single player has no Steam UID, so the pilot is matched by surname instead.
 
     Parameter(s):
@@ -27,12 +28,15 @@ params ["_plane", "_selection", "_texture"];
 if (isNull _plane || {!local _plane}) exitWith {};
 
 private _driver = driver _plane;
+private _current = (getObjectTextures _plane) param [_selection, ""];
+private _panelPrefix = ((_texture splitString "%") select 0) select [1];
+if (isNull _driver && {_panelPrefix in _current}) exitWith {};
 private _index = 1 + (PILOT_UIDS find getPlayerUID _driver);
 if (_index == 0 && {!isMultiplayer} && {isPlayer _driver}) then {
     private _name = toLower name _driver;
     _index = 1 + (PILOT_SURNAMES findIf { _x in _name });
 };
 private _path = format [_texture, _index];
-if ((getObjectTextures _plane) param [_selection, ""] == _path) exitWith {};
+if (_current == _path) exitWith {};
 
 _plane setObjectTextureGlobal [_selection, _path];
