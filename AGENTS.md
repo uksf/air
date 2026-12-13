@@ -40,4 +40,4 @@ Brain vault (`E:/Workspace/workshop/Brain`, via `mcp__brain__*`) — read before
 - `decisions/ace-missileguidance-route2-in-place-patch.md` — patch base class, never duplicate ammo classes
 - `entities/arma3-modpack-stack.md`, `entities/uksf-workspace-layout.md`
 
-Skills: `arma-config-syntax` (before any `.cpp`/`.hpp` edit), `arma-config-cache` (class/inheritance lookups), `sqf-deep-review`, `sqf-command-lookup`, `arma-dev-test-server`, `uksf-server`.
+Skills: `arma-config-syntax` (before any `.cpp`/`.hpp` edit), `arma-config-cache` (class/inheritance lookups), `uksf-knowledge` (verified Arma facts and the SQF code review criteria), `sqf-command-lookup`, `arma-dev-test-server`, `uksf-server`.
