@@ -1,6 +1,6 @@
 # AGENTS.md — UKSF Air
 
-UKSF custom aircraft addon set. Standalone repo (`uksf/air`), part of the UKSF modpack stack — same CBA/HEMTT conventions as `D:/arma/modpack`. Prefix `uksf_air`, mainprefix `u` → `\u\uksf_air\addons\<component>\`. **UKSF-owned** (no upstream).
+UKSF custom aircraft addon set. Standalone repo (`uksf/air`), part of the UKSF modpack stack — same CBA/HEMTT conventions as the modpack repo (`uksf/modpack`). Prefix `uksf_air`, mainprefix `u` → `\u\uksf_air\addons\<component>\`. **UKSF-owned** (no upstream).
 
 Custom aircraft (Apache, C-130, F-35, Reaper), shared `common/` systems (RWR, AAE camshake, per-seat flares), and `weapons/` (missile guidance overrides, A2A/SAM config).
 
@@ -30,14 +30,14 @@ CBA macro conventions (`GVAR`/`QGVAR`/`FUNC`/`EGVAR`, `ADDON=false/…/true`, `P
 - **Active branch is `feature/air-defence-engagement-overhaul`, not `main`.** `main` is behind. Check which branch before assuming what's shipped.
 - **Config overrides must onion-walk** 3rd-party parent chains (forward-decl every non-overridden ancestor, `: Parent` on the override path). `hemtt check` enforces parent-present (L-C04) but **misses runtime config-merge failures** — verify real parent chains against the config cache.
 - **PROTECTED classes — never modify** (UKSF kit inherits from them): `missiles_ASRAAM`, `weapon_AMRAAMLauncher`, `M_Air_AA*`, `ammo_Missile_AMRAAM_*`, `rksla3_ammo_meteor`, `ace_missile_aim9_aim132`, `ace_missile_aim120_aim120Launcher`, `M_Titan_AA` base. Enemy-AA overrides must stay under the UKSF range envelope (BVR ~12–13 km, WVR IR ~5–6 km, radar SAM ~8–10 km, AAA ~2.5–4 km).
-- ACE-side ammo edits for air weapons live in the **UKSF ACE fork** (`D:/arma/ace`, branch `uksfcustom`) — safe to patch, but commit them there too.
+- ACE-side ammo edits for air weapons live in the **UKSF ACE fork** (branch `uksfcustom`) — safe to patch, but commit them there too.
 
-## Brain & skills
+## Knowledge and skills
 
-Brain vault (`E:/Workspace/workshop/Brain`, via `mcp__brain__*`) — read before non-trivial work:
-- `work/arma-uksf_air/index.md` + `backlog.md` — work hub, in-flight overhaul tasks, full PROTECTED-class list & range envelope
-- `concepts/ace-missileguidance-seeker-params-under-subclass.md`, `concepts/meteor-config-tuning-head-on.md`, `concepts/arma-config-patch-merge-semantics.md`
-- `decisions/ace-missileguidance-route2-in-place-patch.md` — patch base class, never duplicate ammo classes
-- `entities/arma3-modpack-stack.md`, `entities/uksf-workspace-layout.md`
+Install the UKSF agent kit from [`uksf/agents`](https://github.com/uksf/agents). Its README has the steps for Claude Code and pi. Read the `uksf-knowledge` skill before non-trivial work. These pages matter most here:
+- `references/concepts/ace-missileguidance-seeker-params-under-subclass.md`, `references/concepts/meteor-config-tuning-head-on.md`, `references/concepts/arma-config-patch-merge-semantics.md`
+- `references/decisions/ace-missileguidance-route2-in-place-patch.md`: patch the base class, never duplicate ammo classes
+- `references/entities/arma3-modpack-stack.md`: toolchain, CBA macros, lint rules
+- `references/concepts/sqf-code-review-criteria.md`: what to check when you review SQF
 
-Skills: `arma-config-syntax` (before any `.cpp`/`.hpp` edit), `arma-config-cache` (class/inheritance lookups), `uksf-knowledge` (verified Arma facts and the SQF code review criteria), `sqf-command-lookup`, `arma-dev-test-server`, `uksf-server`.
+Skills: `arma-config-syntax` (before any `.cpp`/`.hpp` edit), `arma-config-cache` (class/inheritance lookups), `sqf-command-lookup`, `arma-dev-test-server`. Set your local paths first with `uksf-setup`.
