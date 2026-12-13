@@ -35,7 +35,9 @@ CBA macro conventions (`GVAR`/`QGVAR`/`FUNC`/`EGVAR`, `ADDON=false/…/true`, `P
 ## Knowledge and skills
 
 Install the UKSF agent kit from [`uksf/agents`](https://github.com/uksf/agents). Its README has the steps for Claude Code and pi. Read the `uksf-knowledge` skill before non-trivial work. These pages matter most here:
-- `references/concepts/ace-missileguidance-seeker-params-under-subclass.md`, `references/concepts/meteor-config-tuning-head-on.md`, `references/concepts/arma-config-patch-merge-semantics.md`
+- `references/concepts/ace-missile-guidance-and-sensors.md`: seeker keys, attack profiles, proximity fuzes, navigation law, Meteor tuning, sensors
+- `references/concepts/arma-damage-and-fragmentation.md`: warhead damage, ACE frag, backblast
+- `references/concepts/arma-config-patching.md`: silent config-merge failures that `hemtt check` misses
 - `references/decisions/ace-missileguidance-route2-in-place-patch.md`: patch the base class, never duplicate ammo classes
 - `references/entities/arma3-modpack-stack.md`: toolchain, CBA macros, lint rules
 - `references/concepts/sqf-code-review-criteria.md`: what to check when you review SQF
